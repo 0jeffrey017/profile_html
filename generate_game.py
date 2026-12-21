@@ -129,7 +129,10 @@ def generate_games():
             content = re.sub(r'<!-- VIDEO_START -->.*?<!-- VIDEO_END -->', '', content, flags=re.DOTALL)
         else:
             content = content.replace('<!-- VIDEO_START -->', '')
-            content = content.replace('<!-- VIDEO_END -->', '')
+            watch_url = game.get('video_watch_url')
+            watch_link = (f'<a href="{html.escape(watch_url, quote=True)}" target="_blank" rel="noopener">YouTubeで紹介動画を見る ↗</a>'
+                          if watch_url else '')
+            content = content.replace('<!-- VIDEO_END -->', watch_link)
             video_enbed_url = get_embed_url(video_url)
             content = content.replace('{{VIDEO_EMBED_URL}}', video_enbed_url)
 
@@ -231,6 +234,21 @@ def generate_games():
 
             </div>
             """
+        reflections = game.get('reflections', [])
+        if reflections:
+            challengeAndSolutions_html = challengeAndSolutions_html.rstrip() + '\n            <h3>制作の振り返り</h3>'
+            for entry in reflections:
+                challengeAndSolutions_html += f"""
+            <div class="challenge-card">
+                <div class="challenge-section">
+                    <h4>{html.escape(entry['topic'])}</h4>
+                    <p>{html.escape(entry['experience'])}</p>
+                </div>
+                <div class="solution-section">
+                    <h4>学びと改善点</h4>
+                    <p>{html.escape(entry['lesson'])}</p>
+                </div>
+            </div>"""
         content = content.replace(
             '{{CHALLENGES_SOLUTIONS}}',
             challengeAndSolutions_html
