@@ -79,7 +79,22 @@
                         <div class="overview-content">
                             <div class="content-block">
                                 <h3>Overview / 概要</h3>
-                                <p>大量のボールを動かす処理を題材に、データをまとめて扱う設計と並列計算に取り組みました。Job Systemで計算を分担し、Burst Compilerで処理を最適化しています。</p>
+                                <p>大量のボールを動かす処理を題材に、データをまとめて扱う設計と並列計算に取り組みました。Job Systemで計算を分担し、Burst Compilerで処理を最適化しています。</p><section class="physics-results" id="benchmark">
+        <h3>物理演算のベンチマーク（Mono）</h3>
+        <a class="text-link" href="../assets/BackendComparison.html">MonoとIL2CPPをグラフで比較する →</a>
+        <p>ボール2,000個では、単一スレッドからJob Systemに切り替えると計算速度が約12.2倍になり、Burstを併用するとさらに約17.6倍になりました。</p>
+        <table><caption>物理計算時間（平均・ms）</caption>
+            <thead><tr><th scope="col">個数</th><th scope="col">単一<br>スレッド</th>
+            <th scope="col">Job<br>System</th><th scope="col">Job System<br>+ Burst</th></tr></thead>
+            <tbody><tr><th scope="row">100</th><td>0.438</td><td>0.299</td><td>0.019</td></tr><tr><th scope="row">500</th><td>9.897</td><td>1.384</td><td>0.102</td></tr><tr><th scope="row">1,000</th><td>33.823</td><td>2.986</td><td>0.184</td></tr><tr><th scope="row">2,000</th><td>134.693</td><td>11.017</td><td>0.625</td></tr></tbody></table><table><caption>描画を含むフレーム時間（平均・ms）</caption>
+            <thead><tr><th scope="col">個数</th><th scope="col">単一<br>スレッド</th>
+            <th scope="col">Job<br>System</th><th scope="col">Job System<br>+ Burst</th></tr></thead>
+            <tbody><tr><th scope="row">100</th><td>0.632</td><td>0.461</td><td>0.136</td></tr><tr><th scope="row">500</th><td>10.310</td><td>1.564</td><td>0.263</td></tr><tr><th scope="row">1,000</th><td>36.122</td><td>3.173</td><td>0.397</td></tr><tr><th scope="row">2,000</th><td>134.460</td><td>11.015</td><td>0.899</td></tr></tbody></table>
+        <p>物理計算の測定ではジョブの登録直後に完了を待ちます。別の測定では、Updateで登録し、LateUpdateで完了を待って描画するため、他の処理と並行して計算できます。</p>
+        <details><summary>測定条件と集計方法</summary>
+        <p>2026年12月21日測定。Windows 11 / Core i5-14400 / RTX 4060 / Direct3D 12 / 1920 × 1080。Unity 6000.3.8f1、Burst 1.8.27、MonoのDevelopment Buildを使用しました。</p>
+        <p>ワーカー15、バッチサイズ64、乱数シード12345、計算刻み1/60秒。毎回300フレームの準備後に300フレームを記録し、実行順を入れ替えた3回分（計900フレーム）の算術平均を表示しています。倍率は丸める前の値から計算しました。</p>
+        </details></section>
                             </div>
                             <div class="content-block">
                                 <h3>作品情報</h3>
@@ -128,7 +143,7 @@
                 </section>
 
                 <section class="tab-panel" data-panel="highlights">
-                    <section class="review-focus highlight-story"><div class="highlight-copy"><span class="highlight-number">HIGHLIGHT / 01</span><h2>実装の見どころ</h2><p>ボールの計算をIJobParallelForで並列化。ジョブの実行・完了待ち・一時配列の解放まで実装しています。掲載内容は実装の検証で、処理時間の比較結果は未掲載です。</p></div><div class="highlight-gallery"></div></section>
+                    <section class="review-focus highlight-story"><div class="highlight-copy"><span class="highlight-number">HIGHLIGHT / 01</span><h2>実装の見どころ</h2><p>ボールの計算をIJobParallelForで並列化。ジョブの実行・完了待ち・一時配列の解放まで実装しています。WindowsのMonoビルドでボール2,000個の物理計算を比較し、平均計算時間を単一スレッドの134.693 msからBurst併用時の0.625 msに短縮しました。</p></div><div class="highlight-gallery"></div></section>
                 </section>
 
                 <!-- ===== 問題解決 パネル ===== -->
@@ -164,7 +179,17 @@
                 </div>
 
             </div>
-            
+            <h3>制作の振り返り</h3>
+            <div class="challenge-card">
+                <div class="challenge-section">
+                    <h4>並列化の効果をどう確かめるか</h4>
+                    <p>ボールの物理計算を並列化する中で、Unity Profilerを使って各処理にかかる時間やメインスレッドの負荷を調べる方法を学びました。</p>
+                </div>
+                <div class="solution-section">
+                    <h4>学びと改善点</h4>
+                    <p>次は、多数のボールに同じ計算を繰り返す部分をGPUでも処理してみたいです。ボールの数を揃え、データ転送を含めた処理時間とメインスレッドの負荷を、今回のJob Systemを使った実装と比較します。</p>
+                </div>
+            </div>
                         </div>
                     </div>
                 </section>

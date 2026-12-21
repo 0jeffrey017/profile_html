@@ -62,7 +62,7 @@
             <div class="detail-head">
                 <h1 class="detail-title">廻り月</h1>
                 <p class="detail-subtitle">2D Exploration Action Game</p>
-                <dl class="project-summary"><div><dt>制作体制</dt><dd>チーム開発(プランナー3人/プログラマー1人/2Dデザイナー5人)</dd></div><div><dt>制作期間</dt><dd>5か月</dd></div><div><dt>私の担当</dt><dd>メインプログラマ / ゲーム進行と非同期の状態遷移</dd></div></dl>
+                <dl class="project-summary"><div><dt>制作体制</dt><dd>チーム開発(プランナー3人/プログラマー1人/2Dデザイナー5人)</dd></div><div><dt>制作期間</dt><dd>5か月</dd></div><div><dt>私の担当</dt><dd>プログラマーリーダー / ゲーム進行と非同期の状態遷移</dd></div></dl>
                 <div class="tab-bar">
                     <button type="button" class="tab-btn is-active" data-tab="overview">概要 / Overview</button>
                     <button type="button" class="tab-btn" data-tab="highlights">見どころ / Highlights</button>
@@ -81,7 +81,7 @@
                         <div class="overview-content">
                             <div class="content-block">
                                 <h3>Overview / 概要</h3>
-                                <p>東京ゲームショウ2026に出展した、月が照らす異世界の回廊から脱出を目指す2D探索アクションです。5か月間制作しました。</p><p>月を見上げると、プレイヤーの現在位置をもとにマップが再生成されます。敵を倒し、攻撃をかわしながら、変化する回廊を探索します。</p><p>メインプログラマを務め、ゲーム進行とマップ生成、システム間のイベント連携、アセット読み込みを担当しました。状態遷移の競合とマップの更新順序に対する工夫を、課題と対応・コードの各タブで紹介しています。</p>
+                                <p>東京ゲームショウ2026に出展した、月が照らす異世界の回廊から脱出を目指す2D探索アクションです。9人で5か月かけて制作しました。</p><p>月を見上げると、プレイヤーの現在位置をもとにマップが再生成されます。敵を倒し、攻撃をかわしながら、変化する回廊を探索します。</p><p>プログラマーリーダーを務め、ゲーム進行とマップ生成、システム間のイベント連携、アセット読み込みを担当しました。状態遷移の競合とマップの更新順序に対する工夫を、課題と対応・コードの各タブで紹介しています。</p>
                             </div>
                             <div class="content-block">
                                 <h3>作品情報</h3>
@@ -108,7 +108,7 @@
                                 <h3>担当内容 / My Contribution</h3>
                                 <div>
                                     <ul>
-    <li>メインプログラマ</li>
+    <li>プログラマーリーダー</li>
     <li>ゲーム進行と非同期の状態遷移</li>
     <li>VContainerを使った依存関係の設定</li>
     <li>月イベントに連動したマップ生成</li>
@@ -125,6 +125,17 @@
                             <div class="game-meta-card">
                                 <figure class="project-preview"><video controls playsinline preload="auto" poster="../Image/GameImage/Crescent_Moon_image.webp" aria-label="廻り月のプレイ動画"><source src="../Image/GameImage/Crescent_Moon_image.mp4" type="video/mp4"><a href="../Image/GameImage/Crescent_Moon_image.mp4">プレイ動画を開く</a></video><figcaption>プレイ動画 / 再生ボタンで開始</figcaption></figure>
                                 
+                                <div class="sidebar-video">
+                                    <div class="video-container">
+                                        <iframe src="https://www.youtube.com/embed/TF2MForR6G0" title="YouTube video player"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write;
+                                            encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </div>
+                                <a href="https://www.youtube.com/watch?v=TF2MForR6G0" target="_blank" rel="noopener">YouTubeで紹介動画を見る ↗</a>
 
                                 <button type="button" id="play-game-btn" class="play-button " data-url="https://drive.google.com/file/d/104uoYHInbPZnVooUKUsclEOVSfv-0T6D/view?usp=sharing" data-link-type="download">
                                     Google Driveからダウンロード
@@ -136,7 +147,7 @@
                 </section>
 
                 <section class="tab-panel" data-panel="highlights">
-                    <section class="review-focus highlight-story has-media"><div class="highlight-copy"><span class="highlight-number">HIGHLIGHT / 01</span><h2>タイトルの演出</h2><p>TimeLineでタイトルの演出を実装</p></div><div class="highlight-gallery"><figure class="highlight-media"><div class="highlight-media-label">動画 · 再生して確認</div><video controls playsinline preload="auto" poster="../Image/GameImage/Crescent_Moon_image.webp" aria-label="見どころ動画"><source src="../Image/GameImage/Crescent_Moon_image_TimeLine.mp4"><a href="../Image/GameImage/Crescent_Moon_image_TimeLine.mp4">動画を開く</a></video></figure></div></section><section class="review-focus highlight-story has-media"><div class="highlight-copy"><span class="highlight-number">HIGHLIGHT / 02</span><h2>攻撃とダメージのエフェクト</h2><p>FullScreenShaderを使って、ダメージを表現する。攻撃と血はVFXで表現する</p></div><div class="highlight-gallery"><figure class="highlight-media"><div class="highlight-media-label">動画 · 再生して確認</div><video controls playsinline preload="auto" poster="../Image/GameImage/Crescent_Moon_image.webp" aria-label="鹿に攻撃される"><source src="../Image/GameImage/Crescent_Moon_image_BeAttackEffect.mp4"><a href="../Image/GameImage/Crescent_Moon_image_BeAttackEffect.mp4">動画を開く</a></video><figcaption>鹿に攻撃される</figcaption></figure></div></section><section class="review-focus highlight-story has-media"><div class="highlight-copy"><span class="highlight-number">HIGHLIGHT / 03</span><h2>月を見上げる演出</h2><p>カメラを回転する見上げる感じを表現する、見上げた後出口と祠は波紋と色で表示する</p></div><div class="highlight-gallery"><figure class="highlight-media"><div class="highlight-media-label">動画 · 再生して確認</div><video controls playsinline preload="auto" poster="../Image/GameImage/Crescent_Moon_image.webp" aria-label="月を見上げる"><source src="../Image/GameImage/Crescent_Moon_image_LookUpMoon.mp4"><a href="../Image/GameImage/Crescent_Moon_image_LookUpMoon.mp4">動画を開く</a></video><figcaption>月を見上げる</figcaption></figure></div></section>
+                    <section class="review-focus highlight-story has-media"><div class="highlight-copy"><span class="highlight-number">HIGHLIGHT / 01</span><h2>タイトルの演出</h2><p>UnityのTimelineでタイトル画面の演出を作りました。</p></div><div class="highlight-gallery"><figure class="highlight-media"><div class="highlight-media-label">動画 · 再生して確認</div><video controls playsinline preload="auto" poster="../Image/GameImage/Crescent_Moon_image.webp" aria-label="見どころ動画"><source src="../Image/GameImage/Crescent_Moon_image_TimeLine.mp4"><a href="../Image/GameImage/Crescent_Moon_image_TimeLine.mp4">動画を開く</a></video></figure></div></section><section class="review-focus highlight-story has-media"><div class="highlight-copy"><span class="highlight-number">HIGHLIGHT / 02</span><h2>攻撃とダメージのエフェクト</h2><p>ダメージを受けたときの画面効果にはフルスクリーンシェーダーを、攻撃や出血の演出にはVFXを使いました。</p></div><div class="highlight-gallery"><figure class="highlight-media"><div class="highlight-media-label">動画 · 再生して確認</div><video controls playsinline preload="auto" poster="../Image/GameImage/Crescent_Moon_image.webp" aria-label="鹿に攻撃される"><source src="../Image/GameImage/Crescent_Moon_image_BeAttackEffect.mp4"><a href="../Image/GameImage/Crescent_Moon_image_BeAttackEffect.mp4">動画を開く</a></video><figcaption>鹿に攻撃される</figcaption></figure></div></section><section class="review-focus highlight-story has-media"><div class="highlight-copy"><span class="highlight-number">HIGHLIGHT / 03</span><h2>月を見上げる演出</h2><p>カメラを上に向けて、月を見上げる動きを表現しました。その後、波紋と色で出口と祠の位置を示します。</p></div><div class="highlight-gallery"><figure class="highlight-media"><div class="highlight-media-label">動画 · 再生して確認</div><video controls playsinline preload="auto" poster="../Image/GameImage/Crescent_Moon_image.webp" aria-label="月を見上げる"><source src="../Image/GameImage/Crescent_Moon_image_LookUpMoon.mp4"><a href="../Image/GameImage/Crescent_Moon_image_LookUpMoon.mp4">動画を開く</a></video><figcaption>月を見上げる</figcaption></figure></div></section>
                 </section>
 
                 <!-- ===== 問題解決 パネル ===== -->
@@ -154,7 +165,7 @@
 
                 <div class="solution-section">
                     <h4>Solution / 解決策</h4>
-                    <p>遷移要求をキューで順に処理し、同じ状態への重複要求をまとめます。OnExitとOnEnterの完了を待ち、終了判定とキャンセル処理も組み込みました。</p>
+                    <p>遷移の要求をキューに入れ、同じ状態への重複した要求をまとめました。現在の状態の終了処理（OnExit）と次の状態の開始処理（OnEnter）が順に完了するまで、後続の要求はキューで待機します。これで、演出中に別の要求が届いても、進行中の切り替えに割り込まなくなります。</p>
                 </div>
 
             </div>
@@ -168,7 +179,7 @@
 
                 <div class="solution-section">
                     <h4>Solution / 解決策</h4>
-                    <p>R3でマップの変更を受け取り、表示更新の完了後にNavMesh・敵・日輪草・出口の生成イベントを順番に配信します。</p>
+                    <p>R3でマップの変更を受け取り、表示の更新が終わってから、経路探索用のNavMesh、アイテム、日輪草、祠と出口の順に生成イベントを送ります。各処理の完了を待つことで、新しいマップの表示と配置の順序を揃えました。</p>
                 </div>
 
             </div>
@@ -200,7 +211,37 @@
                 </div>
 
             </div>
-            
+            <h3>制作の振り返り</h3>
+            <div class="challenge-card">
+                <div class="challenge-section">
+                    <h4>シーン遷移のデバッグ</h4>
+                    <p>VContainerを使ったシーン遷移の実装では、複数のフラグがどの順番で切り替わるかを追うのに苦労しました。設計時に共通処理を洗い出せておらず、後から整理するのにも時間がかかりました。</p>
+                </div>
+                <div class="solution-section">
+                    <h4>学びと改善点</h4>
+                    <p>次は全体のシーン遷移と各シーン内の状態を階層型ステートマシン（HFSM）で整理し、どの条件で次の状態に進めるかを明確にします。共通処理も設計段階で洗い出し、チームでコーディング規約を決めます。規約を守れているかの確認には、AIによるコードレビューも取り入れたいです。</p>
+                </div>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-section">
+                    <h4>チームの目標とタスク管理</h4>
+                    <p>プログラマーリーダーとして全体設計とタスク管理を担当しました。特に難しかったのは、作業を細かく分け、各メンバーの得意分野や挑戦したいことに合わせて割り振ることです。</p>
+                </div>
+                <div class="solution-section">
+                    <h4>学びと改善点</h4>
+                    <p>目指すゲームのイメージを十分に共有できず、制作中に何度も仕様のすり合わせが必要になりました。チームの意欲を保つためにも、次は作業を割り振る前に、試作を一緒に遊んで何を面白くしたいのかを確認します。</p>
+                </div>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-section">
+                    <h4>東京ゲームショウでの反応</h4>
+                    <p>来場者からは画面の美しさを評価していただいた一方で、マップが見づらいという指摘もありました。</p>
+                </div>
+                <div class="solution-section">
+                    <h4>学びと改善点</h4>
+                    <p>まず、画面を見て通れると感じる場所と実際に通れる範囲が一致しているかを確認し、マップの見せ方とコライダーの設定を見直したいです。今回は時間が足りなかった本や遺跡も配置し、探索しながら世界の背景を知る楽しみを加えたいです。</p>
+                </div>
+            </div>
                         </div>
                     </div>
                 </section>

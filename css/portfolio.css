@@ -485,3 +485,16 @@ body.portfolio.game-detail-page .game-meta-card { background: var(--surface); bo
 .language-filter, #language-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .language-filter { margin: -18px 0 36px; }
 .filter-label { font-size: 13px; color: var(--muted); margin-right: 10px; }
+
+/* Ball physics benchmark */
+.physics-results { margin: 28px 0; scroll-margin-top: 32px; }
+.physics-results table { width: 100%; border-collapse: collapse; font-size: clamp(12px, 1.3vw, 15px); font-variant-numeric: tabular-nums; }
+.physics-results :is(caption, figcaption) { text-align: left; font-weight: 600; padding: 16px 0 8px; }
+.physics-results :is(th, td) { padding: 10px 3px; text-align: right; border-bottom: 1px solid var(--rule); }
+.physics-results th:first-child { text-align: left; }
+.physics-results tbody td:last-child { color: var(--accent); font-weight: 600; }
+.physics-results tbody tr:last-child { background: var(--surface); }
+.portfolio .physics-results p { font-size: 14px; line-height: 1.9; color: var(--muted); margin: 12px 0; }
+.physics-results summary { cursor: pointer; padding: 12px 0; font-size: 14px; }
+.physics-results summary:hover { color: var(--accent); }
+.game-detail-main:has(#benchmark) { word-break: normal; overflow-wrap: anywhere; }

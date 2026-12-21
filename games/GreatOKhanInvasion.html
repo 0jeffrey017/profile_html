@@ -145,7 +145,7 @@
                 </section>
 
                 <section class="tab-panel" data-panel="highlights">
-                    <section class="review-focus highlight-story has-media"><div class="highlight-copy"><span class="highlight-number">HIGHLIGHT / 01</span><h2>黒パンレスラーの演出</h2><p>ParticleSystemで入場の炎を再現、カットシーンでカメラの動きで衝撃を再現</p></div><div class="highlight-gallery"><figure class="highlight-media"><div class="highlight-media-label">動画 · 再生して確認</div><video controls playsinline preload="auto" poster="../Image/GameImage/RunGame_image.webp" aria-label="見どころ動画"><source src="../Image/GameImage/RunGame_image_Boss.mp4"><a href="../Image/GameImage/RunGame_image_Boss.mp4">動画を開く</a></video></figure></div></section>
+                    <section class="review-focus highlight-story has-media"><div class="highlight-copy"><span class="highlight-number">HIGHLIGHT / 01</span><h2>黒パンレスラーの演出</h2><p>入場時の炎はUnityのParticle Systemで再現しました。カットシーンではカメラの動きで衝撃を表現しました。</p></div><div class="highlight-gallery"><figure class="highlight-media"><div class="highlight-media-label">動画 · 再生して確認</div><video controls playsinline preload="auto" poster="../Image/GameImage/RunGame_image.webp" aria-label="見どころ動画"><source src="../Image/GameImage/RunGame_image_Boss.mp4"><a href="../Image/GameImage/RunGame_image_Boss.mp4">動画を開く</a></video></figure></div></section>
                 </section>
 
                 <!-- ===== 問題解決 パネル ===== -->
@@ -219,7 +219,7 @@
 
                 <div class="solution-section">
                     <h4>Solution / 解決策</h4>
-                    <p>MVPを使い、データ管理とUI表示を分け、両者の連携をPresenterにまとめました。</p>
+                    <p>MVPを採用し、MainUIPresenterがコイン数や残りライフの変化をUniRxで受け取り、対応する表示を更新するようにしました。これで、コインの表示方法を変えるときも、枚数を管理する処理には手を加えずに済みます。</p>
                 </div>
 
             </div>
@@ -228,16 +228,46 @@
 
                 <div class="challenge-section">
                     <h4>Problem / 問題点</h4>
-                    <p>モバイルでタッチパネルでプレイも対応したい。</p>
+                    <p>PCに加えて、スマートフォンでもタッチ操作で遊べるようにする必要がありました。</p>
                 </div>
 
                 <div class="solution-section">
                     <h4>Solution / 解決策</h4>
-                    <p>InputSystemでインプットを管理し、ブラウザから起動のデバイスを検出、UIをタッチパネル用のUIに切り替わる。</p>
+                    <p>UnityのInput Systemで入力を管理し、起動時に端末を判別して操作画面を切り替えました。スマートフォン向けには画面上にバーチャルボタンを追加し、解像度に合わせてUIの配置を調整しました。</p>
                 </div>
 
             </div>
-            
+            <h3>制作の振り返り</h3>
+            <div class="challenge-card">
+                <div class="challenge-section">
+                    <h4>非同期の演出と入力管理</h4>
+                    <p>UniTaskで演出を組み込む際、演出を途中で止めるタイミングや、CancellationTokenSourceをどこで管理し、いつ破棄するかに苦労しました。UniRxで入力を受け取る処理にも手間がかかりました。</p>
+                </div>
+                <div class="solution-section">
+                    <h4>学びと改善点</h4>
+                    <p>非同期処理は、正常に終わる場合と途中で中断する場合の両方を考えて設計する必要があると学びました。その後の作品でも、演出の完了を待ってゲームを進める処理にUniTaskを活用しています。</p>
+                </div>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-section">
+                    <h4>プログラマー5人での分担</h4>
+                    <p>リーダーとして全体を設計しましたが、作業を十分に分けないまま実装に入ったため、5人が並行して作業しにくい構成になりました。</p>
+                </div>
+                <div class="solution-section">
+                    <h4>学びと改善点</h4>
+                    <p>次は設計の段階で機能ごとに作業を分け、各担当がどこまで実装し、どの部分で他の担当と連携するかを決めます。技術面では、3Dのレンダリングについても理解を深めたいです。</p>
+                </div>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-section">
+                    <h4>企業が求めるゲームの理解</h4>
+                    <p>自分が重要だと考えていた点と、企業の方がゲームを評価するときに注目する点に違いがありました。</p>
+                </div>
+                <div class="solution-section">
+                    <h4>学びと改善点</h4>
+                    <p>次は企画の段階で相手企業の活動やファン層を調べ、誰にどんな体験を届けたいのかを先方と確認してから、実装の優先順位を決めたいです。</p>
+                </div>
+            </div>
                         </div>
                     </div>
                 </section>
