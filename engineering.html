@@ -147,7 +147,20 @@
         <div class="engineering-story-heading"><p class="eyebrow-label">05 / PERFORMANCE</p><h2 id="title-jobs"><span>Job System</span>ボールの計算を並列化する</h2><p class="engineering-project">Unity Job System &amp; Burst Compiler</p><p class="engineering-tags">IJobParallelFor / Burst / NativeArray</p>
         </div>
         <ol class="engineering-flow" aria-label="処理の流れ"><li><span>01</span>IJobParallelForをスケジュール</li><li><span>02</span>ボールごとにExecuteを並列実行</li><li><span>03</span>Completeで完了を待つ</li><li><span>04</span>計算結果を反映</li></ol>
-        <div class="engineering-story-body"><dl class="engineering-reasoning"><div><dt>考えたこと</dt><dd>大量のボールの計算を並列に進め、結果をいつ画面に反映するか。</dd></div><div><dt>設計・実装</dt><dd>IJobParallelForでボールの物理計算を分担します。Updateでジョブを登録し、LateUpdateで完了を待って結果を反映します。一時配列の解放にもジョブの依存関係を渡します。</dd></div><div><dt>コードの着眼点</dt><dd>ボールの当たり判定をColliderを使わず、GPUにデータだけ渡す計算すること。Unityで計算したデータを反映する</dd></div></dl>
+        <div class="engineering-story-body"><dl class="engineering-reasoning"><div><dt>考えたこと</dt><dd>大量のボールの計算を並列に進め、結果をいつ画面に反映するか。</dd></div><div><dt>設計・実装</dt><dd>IJobParallelForでボールの物理計算を分担します。Updateでジョブを登録し、LateUpdateで完了を待って結果を反映します。一時配列の解放にもジョブの依存関係を渡します。</dd></div><div><dt>コードの着眼点</dt><dd>CPUでボールごとに衝突を計算します。Updateで登録したジョブの完了をLateUpdateで待ち、計算結果をTransformに反映する順序に注目してください。</dd></div></dl>
+        <figure class="physics-results">
+            <figcaption>Mono｜ボール2,000個の平均物理計算時間（ms）</figcaption>
+            <table>
+                <tbody>
+                    <tr><th scope="row">単一スレッド</th><td>134.693</td></tr>
+                    <tr><th scope="row">Job System</th><td>11.017</td></tr>
+                    <tr><th scope="row">Job System + Burst</th><td>0.625</td></tr>
+                </tbody>
+            </table>
+            <p>Job Systemで約12.2倍、さらにBurstを併用すると単一スレッド比で約215.6倍の計算速度になりました。Windowsの開発ビルドで各方式300フレームを3回測定した平均です。</p>
+            <a class="text-link" href="games/UnityJobSystemBurstCompiler.html#benchmark">Monoの個数別の結果を見る →</a>
+            <a class="text-link" href="assets/BackendComparison.html">MonoとIL2CPPをグラフで比較する →</a>
+        </figure>
         <details class="engineering-code"><summary>コードの抜粋を読む <span>C# / ClickGame_JobScheduling.cs</span></summary><div class="engineering-code-content"><p>掲載用コードサンプルの一部を抜粋しています。</p><pre tabindex="0" aria-label="ClickGame_JobScheduling.csのコード抜粋"><code>        // ジョブの完了後に一時配列を解放するよう、Dispose に依存関係を渡す。
         _inputPositionsCopy.Dispose(_jobHandle);
         _inputVelocitiesCopy.Dispose(_jobHandle);

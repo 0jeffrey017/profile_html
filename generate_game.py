@@ -5,6 +5,30 @@ import re
 
 SITE_BASE_URL = 'https://0jeffrey017.github.io/profile_html'
 
+def physics_results(metrics):
+    tables = []
+    for key, caption in [('Compute', '物理計算時間'), ('Gameplay', '描画を含むフレーム時間')]:
+        rows = ''.join(
+            f'<tr><th scope="row">{count:,}</th><td>{single:.3f}</td>'
+            f'<td>{jobs:.3f}</td><td>{burst:.3f}</td></tr>'
+            for count, single, jobs, burst in metrics[key]
+        )
+        tables.append(f'''<table><caption>{caption}（平均・ms）</caption>
+            <thead><tr><th scope="col">個数</th><th scope="col">単一<br>スレッド</th>
+            <th scope="col">Job<br>System</th><th scope="col">Job System<br>+ Burst</th></tr></thead>
+            <tbody>{rows}</tbody></table>''')
+    return f'''<section class="physics-results" id="benchmark">
+        <h3>物理演算のベンチマーク（Mono）</h3>
+        <a class="text-link" href="../assets/BackendComparison.html">MonoとIL2CPPをグラフで比較する →</a>
+        <p>ボール2,000個では、単一スレッドからJob Systemに切り替えると計算速度が約12.2倍になり、Burstを併用するとさらに約17.6倍になりました。</p>
+        {''.join(tables)}
+        <p>物理計算の測定ではジョブの登録直後に完了を待ちます。別の測定では、Updateで登録し、LateUpdateで完了を待って描画するため、他の処理と並行して計算できます。</p>
+        <details><summary>測定条件と集計方法</summary>
+        <p>2026年12月21日測定。Windows 11 / Core i5-14400 / RTX 4060 / Direct3D 12 / 1920 × 1080。Unity 6000.3.8f1、Burst 1.8.27、MonoのDevelopment Buildを使用しました。</p>
+        <p>ワーカー15、バッチサイズ64、乱数シード12345、計算刻み1/60秒。毎回300フレームの準備後に300フレームを記録し、実行順を入れ替えた3回分（計900フレーム）の算術平均を表示しています。倍率は丸める前の値から計算しました。</p>
+        </details></section>'''
+
+
 def generate_games():
     # ゲーム詳細ページのテンプレートを読み込む。
     template_path = 'game_template.html'
@@ -256,7 +280,10 @@ def generate_games():
         
         content = content.replace('{{TITLE}}', game.get('title', ''))
         content = content.replace('{{SUBTITLE}}', game.get('subtitle', ''))
-        content = content.replace('{{OVERVIEW}}', game.get('overview', ''))
+        overview = game.get('overview', '')
+        if game.get('benchmark_ms'):
+            overview += physics_results(game['benchmark_ms'])
+        content = content.replace('{{OVERVIEW}}', overview)
         content = content.replace('{{ENGINE}}', game.get('engine', ''))
         content = content.replace('{{PERIOD}}', game.get('period', ''))
         content = content.replace('{{IMAGE_PATH}}', game.get('image_path', ''))

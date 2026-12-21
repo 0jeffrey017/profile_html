@@ -3,6 +3,10 @@
         "id": "6",
         "filename": "UnityJobSystemBurstCompiler.html",
         "title": "Unity Job System & Burst Compiler",
+        "benchmark_ms": {
+            "Compute": [[100, 0.437997, 0.299361, 0.018791], [500, 9.897326, 1.383938, 0.102152], [1000, 33.823389, 2.985844, 0.183504], [2000, 134.692531, 11.016951, 0.624809]],
+            "Gameplay": [[100, 0.631799, 0.46079, 0.136365], [500, 10.310013, 1.564037, 0.262851], [1000, 36.121563, 3.173007, 0.397394], [2000, 134.460147, 11.014914, 0.898625]]
+        },
         "reflections": [
             {
                 "topic": "並列化の効果をどう確かめるか",
@@ -82,7 +86,7 @@
         "review_focus": {
             "label": "並列処理の技術検証",
             "role": "個人制作 / 物理計算・ジョブ管理・公開自動化",
-            "detail": "ボールの計算をIJobParallelForで並列化。ジョブの実行・完了待ち・一時配列の解放まで実装しています。掲載内容は実装の検証で、処理時間の比較結果は未掲載です。",
+            "detail": "ボールの計算をIJobParallelForで並列化。ジョブの実行・完了待ち・一時配列の解放まで実装しています。WindowsのMonoビルドでボール2,000個の物理計算を比較し、平均計算時間を単一スレッドの134.693 msからBurst併用時の0.625 msに短縮しました。",
             "evidence": "個人制作 / Job System・Burst"
         },
         "video_preview": "Image/GameImage/Unity Job System & Burst Compiler_image.mp4",
